@@ -7,6 +7,23 @@
 <title>FaceTrack AI | Face Recognition Studio</title>
 
 <style>
+
+.camera-box {
+    position: relative;
+}
+
+.camera-box .camera-preview {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    margin: 0;
+    background: #092b24;
+    z-index: 2;
+}
 :root {
     --green: #103d32;
     --dark-green: #092b24;
@@ -512,20 +529,17 @@ body.dark-theme .theme-btn {
     color: #102c22;
 }
 
-/* MOBILE */
+/* MOBILE LAYOUT */
 
-@media(max-width: 800px) {
-    .hero,
-    .workspace {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding-top: 45px;
-    }
-
+@media (max-width: 800px) {
     header {
+        padding: 12px 4%;
+        gap: 10px;
         flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 20px;
     }
 
     nav {
@@ -538,21 +552,238 @@ body.dark-theme .theme-btn {
     }
 
     .theme-btn {
-        margin-top: 5px;
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 5% 35px;
+        gap: 18px;
+    }
+
+    .tag {
+        padding: 7px 11px;
+        margin-bottom: 12px;
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 8vw, 42px);
+        margin-bottom: 12px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .scan-illustration {
+        min-height: 190px;
+    }
+
+    .face-frame {
+        width: 150px;
+        height: 175px;
+    }
+
+    .face {
+        width: 90px;
+        height: 120px;
+    }
+
+    .eye {
+        top: 44px;
+        width: 7px;
+        height: 7px;
+    }
+
+    .eye.left {
+        left: 20px;
+    }
+
+    .eye.right {
+        right: 20px;
+    }
+
+    .nose {
+        height: 25px;
+        top: 53px;
+    }
+
+    .mouth {
+        width: 25px;
+        bottom: 20px;
+    }
+
+    .scan-label {
+        font-size: 9px;
+        letter-spacing: 2px;
     }
 
     .section {
-        padding: 45px 5%;
+        padding: 28px 4%;
     }
-}
 
-@media(max-width: 480px) {
-    .hero h1 {
-        font-size: 38px;
+    .section-heading {
+        margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+    }
+
+    .workspace {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
     }
 
     .panel {
-        padding: 20px;
+        padding: 13px;
+        border-radius: 13px;
+    }
+
+    .panel h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .panel > p {
+        font-size: 12px;
+        line-height: 1.45;
+        margin-bottom: 12px;
+    }
+
+    .upload-area {
+        min-height: 125px;
+        padding: 10px;
+        border-radius: 11px;
+    }
+
+    .upload-icon {
+        font-size: 28px;
+        margin-bottom: 7px;
+    }
+
+    .upload-area strong {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .upload-area small {
+        font-size: 10px;
+    }
+
+    .preview {
+        max-height: 150px;
+        margin-top: 10px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+
+    .camera-box {
+        min-height: 125px;
+        border-radius: 11px;
+    }
+
+    .camera-box video {
+        max-height: 180px;
+    }
+
+    .camera-placeholder {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .camera-placeholder div {
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .camera-frame {
+        inset: 10%;
+    }
+
+    .scan-area {
+        margin: 18px 0;
+    }
+
+    .scan-main-btn {
+        min-width: 0;
+        width: 100%;
+        padding: 13px 18px;
+        font-size: 14px;
+    }
+
+    .results {
+        margin-top: 15px;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .results h3 {
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .result-value {
+        font-size: 22px;
+    }
+
+    .result-details {
+        font-size: 13px;
+    }
+
+    .status {
+        margin-top: 10px;
+        font-size: 12px;
+    }
+
+    footer {
+        padding: 16px;
+        font-size: 11px;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 480px) {
+    header {
+        padding: 10px 4%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .theme-btn {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .panel {
+        padding: 10px;
+    }
+
+    .workspace {
+        gap: 8px;
     }
 
     .button-row {
@@ -560,7 +791,6 @@ body.dark-theme .theme-btn {
     }
 }
 </style>
-</head>
 
 <body>
 
@@ -619,9 +849,7 @@ body.dark-theme .theme-btn {
 
     <div class="section-heading">
         <h2>Face Recognition Studio</h2>
-        <p>
-            Upload an image or use your live camera to begin.
-        </p>
+        <p>Upload an image or use your live camera to begin.</p>
     </div>
 
     <div class="workspace">
@@ -629,33 +857,30 @@ body.dark-theme .theme-btn {
         <!-- UPLOAD PANEL -->
 
         <div class="panel">
-            <h3>01. Upload an Image</h3>
+    <h3>01. Upload an Image</h3>
 
-            <p>
-                Select a photo from your device or drag and drop
-                an image into the box.
-            </p>
+    <p>
+        Select a photo from your device or drag and drop an image into the box.
+    </p>
 
-            <label class="upload-area" for="imageInput" id="dropArea">
-                <div class="upload-icon">📁</div>
+    <label class="upload-area" for="imageInput" id="dropArea">
+        <div class="upload-icon">📁</div>
+        <strong>Choose or drop an image here</strong>
+        <small>Supported formats: JPG and PNG</small>
+    </label>
 
-                <strong>Choose or drop an image here</strong>
+    <input
+        type="file"
+        id="imageInput"
+        accept="image/jpeg,image/png"
+    >
 
-                <small>Supported formats: JPG and PNG</small>
-            </label>
-
-            <input
-                type="file"
-                id="imageInput"
-                accept="image/jpeg,image/png"
-            >
-
-            <img
-                id="imagePreview"
-                class="preview"
-                alt="Uploaded image preview"
-            >
-        </div>
+    <img
+        id="imagePreview"
+        class="preview"
+        alt="Uploaded image preview"
+    >
+</div>
 
         <!-- CAMERA PANEL -->
 
@@ -681,6 +906,12 @@ body.dark-theme .theme-btn {
                     muted
                 ></video>
 
+                <img
+                    id="cameraPreview"
+                    class="preview camera-preview"
+                    alt="Captured camera photo"
+                >
+
                 <div
                     class="camera-frame"
                     id="cameraFrame"
@@ -688,8 +919,10 @@ body.dark-theme .theme-btn {
 
             </div>
 
-            <div class="button-row" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
-
+            <div
+                class="button-row"
+                style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;"
+            >
                 <button
                     class="primary-btn"
                     id="startCameraBtn"
@@ -715,14 +948,7 @@ body.dark-theme .theme-btn {
                 >
                     Stop Camera
                 </button>
-
             </div>
-
-            <img
-                id="cameraPreview"
-                class="preview"
-                alt="Captured camera photo"
-            >
         </div>
 
     </div>
@@ -738,7 +964,7 @@ body.dark-theme .theme-btn {
             Scan Image
         </button>
     </div>
-
+</section>
     <!-- RESULTS -->
 
     <div class="results" id="results">
@@ -783,7 +1009,7 @@ body.dark-theme .theme-btn {
 
 // BACKEND ADDRESS
 
-const API_URL = "http://127.0.0.1:8000/predict";
+const API_URL = "http://172.20.10.5:8000/predict";
 
 // ELEMENTS
 
@@ -952,6 +1178,7 @@ startCameraBtn.addEventListener("click", async function () {
         await cameraVideo.play();
 
         cameraVideo.style.display = "block";
+        cameraPreview.style.display = "none";
 
         cameraPlaceholder.style.display = "none";
 
@@ -1017,10 +1244,13 @@ captureBtn.addEventListener("click", function () {
             }
         );
 
-        showPreview(selectedFile, cameraPreview);
+        cameraVideo.style.display = "none";
+cameraFrame.style.display = "none";
+cameraPlaceholder.style.display = "none";
 
-        imagePreview.style.display = "none";
+showPreview(selectedFile, cameraPreview);
 
+imagePreview.style.display = "none";
         resultStatus.textContent =
             "Photo captured successfully. Click Scan Image to continue.";
 
@@ -1048,6 +1278,7 @@ function stopCamera() {
     cameraVideo.srcObject = null;
 
     cameraVideo.style.display = "none";
+   
 
     cameraPlaceholder.style.display = "block";
 
