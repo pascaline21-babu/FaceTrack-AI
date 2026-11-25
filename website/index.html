@@ -1,0 +1,1208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FaceTrack AI | Face Recognition Studio</title>
+
+<style>
+:root {
+    --green: #103d32;
+    --dark-green: #092b24;
+    --mint: #b9f5d0;
+    --lime: #c5ff75;
+    --ivory: #f6f8ef;
+    --white: #ffffff;
+    --text: #17382d;
+    --muted: #718078;
+    --panel: #ffffff;
+    --border: #e5eee7;
+    --soft: #f8fbf7;
+    --result: #edf7ef;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* NAVIGATION */
+
+header {
+    background: var(--dark-green);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--lime);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: #d5e8dd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--lime);
+}
+
+.theme-btn {
+    background: var(--mint);
+    color: var(--dark-green);
+    border: none;
+    padding: 11px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background: var(--dark-green);
+    color: white;
+    padding: 70px 7% 85px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--lime);
+    border: 1px solid #547b69;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--mint);
+}
+
+.hero p {
+    color: #b5c9bd;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+/* ANIMATED FACE SCANNER */
+
+.scan-illustration {
+    min-height: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.face-frame {
+    width: 240px;
+    height: 280px;
+    border: 2px solid #5c987c;
+    border-radius: 48% 48% 43% 43%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #174c3d, #092b24);
+    box-shadow: 0 0 60px #4bdb9c22;
+    overflow: hidden;
+}
+
+.face {
+    width: 130px;
+    height: 175px;
+    border: 2px solid var(--mint);
+    border-radius: 48% 48% 45% 45%;
+    position: relative;
+}
+
+.eye {
+    position: absolute;
+    top: 65px;
+    width: 9px;
+    height: 9px;
+    background: var(--lime);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--lime);
+}
+
+.eye.left {
+    left: 32px;
+}
+
+.eye.right {
+    right: 32px;
+}
+
+.nose {
+    position: absolute;
+    width: 2px;
+    height: 37px;
+    background: #9de9bd;
+    left: 50%;
+    top: 78px;
+}
+
+.mouth {
+    position: absolute;
+    width: 35px;
+    height: 12px;
+    border-bottom: 2px solid var(--mint);
+    border-radius: 50%;
+    left: 50%;
+    bottom: 32px;
+    transform: translateX(-50%);
+}
+
+.scan-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--lime);
+    box-shadow: 0 0 15px var(--lime);
+    animation: scan 3s infinite ease-in-out;
+}
+
+@keyframes scan {
+    0%, 100% {
+        top: 10%;
+        opacity: 0.2;
+    }
+    50% {
+        top: 88%;
+        opacity: 1;
+    }
+}
+
+.scan-label {
+    position: absolute;
+    bottom: 0;
+    color: var(--mint);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* MAIN CONTENT */
+
+.section {
+    padding: 65px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--panel);
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #123d3210;
+    border: 1px solid var(--border);
+    min-width: 0;
+}
+
+.panel h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.panel > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* UPLOAD */
+
+.upload-area {
+    border: 2px dashed #a8cbb5;
+    border-radius: 15px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: var(--soft);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-area:hover {
+    background: #eaf7ec;
+    border-color: #4a9b70;
+}
+
+.upload-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.upload-area strong {
+    margin-bottom: 8px;
+}
+
+.upload-area small {
+    color: #82958a;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.preview {
+    display: none;
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 18px;
+    background: #eef3ed;
+}
+
+/* BUTTONS */
+
+button {
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 14px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: #195746;
+}
+
+.secondary-btn {
+    background: var(--mint);
+    color: var(--dark-green);
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* CAMERA */
+
+.camera-box {
+    width: 100%;
+    min-height: 230px;
+    background: #092b24;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.camera-box video {
+    width: 100%;
+    max-height: 330px;
+    object-fit: cover;
+    display: none;
+}
+
+.camera-placeholder {
+    color: #b9d3c5;
+    text-align: center;
+    padding: 25px;
+}
+
+.camera-placeholder div {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.camera-frame {
+    position: absolute;
+    inset: 12%;
+    border: 2px solid var(--lime);
+    border-radius: 15px;
+    pointer-events: none;
+    display: none;
+}
+
+/* CENTRAL SCAN BUTTON */
+
+.scan-area {
+    display: flex;
+    justify-content: center;
+    margin: 35px 0;
+}
+
+.scan-main-btn {
+    min-width: 230px;
+    padding: 17px 30px;
+    font-size: 16px;
+    border-radius: 12px;
+}
+
+/* RESULTS */
+
+.results {
+    display: none;
+    margin-top: 25px;
+    background: var(--result);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid var(--border);
+}
+
+.results h3 {
+    margin-bottom: 15px;
+}
+
+.result-value {
+    color: var(--green);
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.result-details {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.status {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ABOUT AND FOOTER */
+
+.about-text {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+footer {
+    background: var(--dark-green);
+    color: #b5c9bd;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* DARK THEME */
+
+body.dark-theme {
+    --ivory: #101a17;
+    --text: #edf5ef;
+    --muted: #b0c3b7;
+    --panel: #1b2923;
+    --border: #35483d;
+    --soft: #24352d;
+    --result: #24352d;
+
+    background: var(--ivory);
+    color: var(--text);
+}
+
+body.dark-theme .upload-area {
+    color: white;
+    border-color: #638b70;
+}
+
+body.dark-theme .upload-area:hover {
+    background: #30463a;
+}
+
+body.dark-theme .upload-area small {
+    color: #b0c3b7;
+}
+
+body.dark-theme .result-value {
+    color: var(--mint);
+}
+
+body.dark-theme .results {
+    color: white;
+}
+
+body.dark-theme .section-heading p {
+    color: var(--muted);
+}
+
+body.dark-theme .theme-btn {
+    background: var(--lime);
+    color: #102c22;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    .hero,
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .theme-btn {
+        margin-top: 5px;
+    }
+
+    .section {
+        padding: 45px 5%;
+    }
+}
+
+@media(max-width: 480px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .button-row {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FaceTrack <span>AI.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#scanner">Face Scanner</a>
+        <a href="#about">About</a>
+
+        <button class="theme-btn" id="themeToggle" type="button">
+            ☀ Light Mode
+        </button>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div>
+        <div class="tag">INTELLIGENT FACE DETECTION</div>
+
+        <h1>
+            Meet the future of
+            <span>face recognition.</span>
+        </h1>
+
+        <p>
+            FaceTrack AI uses artificial intelligence to analyse
+            facial images and identify the trained face. Upload
+            an image or use your camera to get started.
+        </p>
+    </div>
+
+    <div class="scan-illustration">
+        <div class="face-frame">
+            <div class="face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+                <div class="scan-line"></div>
+            </div>
+        </div>
+
+        <div class="scan-label">
+            SCANNING SYSTEM ACTIVE
+        </div>
+    </div>
+</section>
+
+<!-- FACE SCANNER -->
+
+<section class="section" id="scanner">
+
+    <div class="section-heading">
+        <h2>Face Recognition Studio</h2>
+        <p>
+            Upload an image or use your live camera to begin.
+        </p>
+    </div>
+
+    <div class="workspace">
+
+        <!-- UPLOAD PANEL -->
+
+        <div class="panel">
+            <h3>01. Upload an Image</h3>
+
+            <p>
+                Select a photo from your device or drag and drop
+                an image into the box.
+            </p>
+
+            <label class="upload-area" for="imageInput" id="dropArea">
+                <div class="upload-icon">📁</div>
+
+                <strong>Choose or drop an image here</strong>
+
+                <small>Supported formats: JPG and PNG</small>
+            </label>
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/jpeg,image/png"
+            >
+
+            <img
+                id="imagePreview"
+                class="preview"
+                alt="Uploaded image preview"
+            >
+        </div>
+
+        <!-- CAMERA PANEL -->
+
+        <div class="panel">
+            <h3>02. Live Camera Scan</h3>
+
+            <p>
+                Activate your camera, position your face
+                and capture a photo.
+            </p>
+
+            <div class="camera-box">
+
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                    <div>📷</div>
+                    Camera is currently off
+                </div>
+
+                <video
+                    id="cameraVideo"
+                    autoplay
+                    playsinline
+                    muted
+                ></video>
+
+                <div
+                    class="camera-frame"
+                    id="cameraFrame"
+                ></div>
+
+            </div>
+
+            <div class="button-row" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+
+                <button
+                    class="primary-btn"
+                    id="startCameraBtn"
+                    type="button"
+                >
+                    Start Camera
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    id="captureBtn"
+                    type="button"
+                    disabled
+                >
+                    Capture Photo
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    id="stopCameraBtn"
+                    type="button"
+                    disabled
+                >
+                    Stop Camera
+                </button>
+
+            </div>
+
+            <img
+                id="cameraPreview"
+                class="preview"
+                alt="Captured camera photo"
+            >
+        </div>
+
+    </div>
+
+    <!-- ONE CENTRAL SCAN BUTTON -->
+
+    <div class="scan-area">
+        <button
+            class="primary-btn scan-main-btn"
+            id="scanImageBtn"
+            type="button"
+        >
+            Scan Image
+        </button>
+    </div>
+
+    <!-- RESULTS -->
+
+    <div class="results" id="results">
+
+        <h3>Recognition Results</h3>
+
+        <div class="result-value" id="resultLabel">
+            Waiting for results...
+        </div>
+
+        <p class="result-details" id="resultDetails"></p>
+
+        <div class="status" id="resultStatus"></div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+    <div class="section-heading">
+        <h2>About FaceTrack AI</h2>
+    </div>
+
+    <p class="about-text">
+        FaceTrack AI is an artificial intelligence project
+        designed to analyse facial images using a trained
+        computer vision model. Users can upload images or
+        capture photos using a live camera and receive
+        predictions from the system.
+    </p>
+
+</section>
+
+<footer>
+    © 2026 FaceTrack AI. All rights reserved.
+</footer>
+
+<script>
+
+// BACKEND ADDRESS
+
+const API_URL = "http://127.0.0.1:8000/predict";
+
+// ELEMENTS
+
+const imageInput = document.getElementById("imageInput");
+const imagePreview = document.getElementById("imagePreview");
+
+const cameraVideo = document.getElementById("cameraVideo");
+const cameraPreview = document.getElementById("cameraPreview");
+const cameraPlaceholder = document.getElementById("cameraPlaceholder");
+const cameraFrame = document.getElementById("cameraFrame");
+
+const startCameraBtn = document.getElementById("startCameraBtn");
+const captureBtn = document.getElementById("captureBtn");
+const stopCameraBtn = document.getElementById("stopCameraBtn");
+const scanImageBtn = document.getElementById("scanImageBtn");
+
+const results = document.getElementById("results");
+const resultLabel = document.getElementById("resultLabel");
+const resultDetails = document.getElementById("resultDetails");
+const resultStatus = document.getElementById("resultStatus");
+
+let selectedFile = null;
+let cameraStream = null;
+
+let imagePreviewUrl = null;
+let cameraPreviewUrl = null;
+
+
+// IMAGE PREVIEW
+
+function showPreview(file, target) {
+
+    if (target === imagePreview && imagePreviewUrl) {
+        URL.revokeObjectURL(imagePreviewUrl);
+    }
+
+    if (target === cameraPreview && cameraPreviewUrl) {
+        URL.revokeObjectURL(cameraPreviewUrl);
+    }
+
+    const previewUrl = URL.createObjectURL(file);
+
+    target.src = previewUrl;
+    target.style.display = "block";
+
+    if (target === imagePreview) {
+        imagePreviewUrl = previewUrl;
+    }
+
+    if (target === cameraPreview) {
+        cameraPreviewUrl = previewUrl;
+    }
+}
+
+
+// IMAGE VALIDATION
+
+function validImage(file) {
+
+    return file &&
+        ["image/jpeg", "image/png"].includes(file.type);
+}
+
+
+// SELECT IMAGE FROM DEVICE
+
+imageInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!validImage(file)) {
+
+        alert("Please select a JPG or PNG image.");
+
+        this.value = "";
+        return;
+    }
+
+    selectedFile = file;
+
+    showPreview(file, imagePreview);
+
+    cameraPreview.style.display = "none";
+
+    resultStatus.textContent =
+        "Image selected. Click Scan Image to continue.";
+
+});
+
+
+// DRAG AND DROP
+
+const dropArea = document.getElementById("dropArea");
+
+dropArea.addEventListener("dragover", function (event) {
+
+    event.preventDefault();
+
+    dropArea.style.background = "#e5f6e9";
+
+});
+
+dropArea.addEventListener("dragleave", function () {
+
+    dropArea.style.background = "";
+
+});
+
+dropArea.addEventListener("drop", function (event) {
+
+    event.preventDefault();
+
+    dropArea.style.background = "";
+
+    const file = event.dataTransfer.files[0];
+
+    if (!validImage(file)) {
+
+        alert("Please drop a JPG or PNG image.");
+
+        return;
+    }
+
+    selectedFile = file;
+
+    imageInput.value = "";
+
+    showPreview(file, imagePreview);
+
+    cameraPreview.style.display = "none";
+
+    resultStatus.textContent =
+        "Image selected. Click Scan Image to continue.";
+
+});
+
+
+// START CAMERA
+
+startCameraBtn.addEventListener("click", async function () {
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+
+        alert("Camera access is not available in this browser.");
+
+        return;
+    }
+
+    try {
+
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+
+            video: {
+                facingMode: "user"
+            },
+
+            audio: false
+
+        });
+
+        cameraVideo.srcObject = cameraStream;
+
+        await cameraVideo.play();
+
+        cameraVideo.style.display = "block";
+
+        cameraPlaceholder.style.display = "none";
+
+        cameraFrame.style.display = "block";
+
+        startCameraBtn.disabled = true;
+        captureBtn.disabled = false;
+        stopCameraBtn.disabled = false;
+
+    } catch (error) {
+
+        alert(
+            "Unable to access your camera. Please allow camera permission and try again."
+        );
+
+    }
+
+});
+
+
+// CAPTURE PHOTO
+
+captureBtn.addEventListener("click", function () {
+
+    if (!cameraStream) return;
+
+    if (!cameraVideo.videoWidth) {
+
+        alert("Please wait for the camera to load.");
+
+        return;
+    }
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = cameraVideo.videoWidth;
+    canvas.height = cameraVideo.videoHeight;
+
+    const context = canvas.getContext("2d");
+
+    context.drawImage(
+        cameraVideo,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    canvas.toBlob(function (blob) {
+
+        if (!blob) {
+
+            alert("Could not capture the photo. Please try again.");
+
+            return;
+        }
+
+        selectedFile = new File(
+            [blob],
+            "camera-capture.jpg",
+            {
+                type: "image/jpeg"
+            }
+        );
+
+        showPreview(selectedFile, cameraPreview);
+
+        imagePreview.style.display = "none";
+
+        resultStatus.textContent =
+            "Photo captured successfully. Click Scan Image to continue.";
+
+    }, "image/jpeg", 0.95);
+
+});
+
+
+// STOP CAMERA
+
+function stopCamera() {
+
+    if (cameraStream) {
+
+        cameraStream.getTracks().forEach(function (track) {
+
+            track.stop();
+
+        });
+
+        cameraStream = null;
+
+    }
+
+    cameraVideo.srcObject = null;
+
+    cameraVideo.style.display = "none";
+
+    cameraPlaceholder.style.display = "block";
+
+    cameraFrame.style.display = "none";
+
+    startCameraBtn.disabled = false;
+    captureBtn.disabled = true;
+    stopCameraBtn.disabled = true;
+
+}
+
+stopCameraBtn.addEventListener("click", stopCamera);
+
+
+// SEND IMAGE TO AI BACKEND
+
+async function scanImage(file) {
+
+    if (!file) {
+
+        alert("Please upload an image or capture a photo first.");
+
+        return;
+    }
+
+    results.style.display = "block";
+
+    resultLabel.textContent = "Scanning...";
+
+    resultDetails.textContent = "";
+
+    resultStatus.textContent =
+        "Please wait while FaceTrack AI processes your image.";
+
+    scanImageBtn.disabled = true;
+
+    scanImageBtn.textContent = "Scanning...";
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            body: formData
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail || "The scan could not be completed."
+            );
+
+        }
+
+        if (data.total_detections > 0) {
+
+            const best = data.detections.reduce(function (a, b) {
+
+                return a.confidence > b.confidence ? a : b;
+
+            });
+
+            resultLabel.textContent = best.label;
+
+            resultDetails.textContent =
+                "Confidence: " +
+                (best.confidence * 100).toFixed(2) +
+                "%";
+
+            resultStatus.textContent =
+                "Detections found: " +
+                data.total_detections +
+                ". This is the model's prediction, not proof of identity.";
+
+        } else {
+
+            resultLabel.textContent = "No face detected";
+
+            resultDetails.textContent =
+                "The model did not return a detection for this image.";
+
+            resultStatus.textContent =
+                "Try another clear image with good lighting.";
+
+        }
+
+    } catch (error) {
+
+        resultLabel.textContent = "Unable to scan";
+
+        resultDetails.textContent = error.message;
+
+        resultStatus.textContent =
+            "Check that the FaceTrack AI backend is running and try again.";
+
+    } finally {
+
+        scanImageBtn.disabled = false;
+
+        scanImageBtn.textContent = "Scan Image";
+
+    }
+
+}
+
+
+// ONE CENTRAL SCAN BUTTON FOR BOTH OPTIONS
+
+scanImageBtn.addEventListener("click", function () {
+
+    scanImage(selectedFile);
+
+});
+
+
+// LIGHT AND DARK THEME
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", function () {
+
+    document.body.classList.toggle("dark-theme");
+
+    const darkMode = document.body.classList.contains("dark-theme");
+
+    if (darkMode) {
+
+        themeToggle.textContent = "☾ Dark Mode";
+
+    } else {
+
+        themeToggle.textContent = "☀ Light Mode";
+
+    }
+
+});
+
+
+// STOP CAMERA WHEN LEAVING PAGE
+
+window.addEventListener("beforeunload", function () {
+
+    stopCamera();
+
+});
+
+</script>
+
+</body>
+</html>
