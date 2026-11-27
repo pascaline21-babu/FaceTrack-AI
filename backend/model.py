@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 
 # Locate the exported ONNX model
-MODEL_PATH = Path(__file__).parent.parent / "model" / "exp.onnx"
+MODEL_PATH = Path(__file__).parent / "exp.onnx"
 
 if not MODEL_PATH.exists():
     raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
