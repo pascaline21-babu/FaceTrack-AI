@@ -63,7 +63,9 @@ def predict_image(image: Image.Image, confidence_threshold=0.25):
         original_width, original_height
     ) = preprocess_image(image)
 
-    outputs = session.run(None, {input_name: input_tensor})
+       outputs = session.run(None, {input_name: input_tensor})
+    print("Model output shape:", outputs[0].shape)
+    print("First prediction values:", outputs[0][0][:, :5])
     predictions = outputs[0][0]
 
     detections = []
