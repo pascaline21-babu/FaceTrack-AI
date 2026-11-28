@@ -1436,11 +1436,12 @@ themeToggle.addEventListener("click", function () {
 // STOP CAMERA WHEN LEAVING PAGE
 
 window.addEventListener("beforeunload", function () {
-
     stopCamera();
-
 });
-    <script>
+
+</script>
+
+<script>
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
         navigator.serviceWorker.register("./sw.js")
@@ -1453,8 +1454,5 @@ if ("serviceWorker" in navigator) {
     });
 }
 </script>
-
-</script>
-
 </body>
 </html>
