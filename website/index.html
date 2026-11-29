@@ -1301,105 +1301,136 @@ function stopCamera() {
 stopCameraBtn.addEventListener("click", stopCamera);
 
 
+// DRAW BOUNDING BOXES ON THE IMAGE PREVIEW
+
+async function showDetectionsOnPreview(file, detections) {
+    if (!detections || detections.length === 0) return;
+
+    const image = await createImageBitmap(file);
+    const canvas = document.createElement("canvas");
+
+    canvas.width = image.width;
+    canvas.height = image.height;
+
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0);
+
+    context.strokeStyle = "#00ff00";
+    context.lineWidth = Math.max(3, image.width / 250);
+    context.font = `${Math.max(18, image.width / 35)}px Arial`;
+    context.fillStyle = "#00ff00";
+
+    detections.forEach(function (detection) {
+        const box = detection.box;
+
+        if (!Array.isArray(box) || box.length !== 4) return;
+
+        const [x1, y1, x2, y2] = box;
+        const width = x2 - x1;
+        const height = y2 - y1;
+
+        if (width <= 0 || height <= 0) return;
+
+        context.strokeRect(x1, y1, width, height);
+
+        const label = `${detection.label || "Face"} ${
+            Number.isFinite(detection.confidence)
+                ? (detection.confidence * 100).toFixed(1) + "%"
+                : ""
+        }`;
+
+        const textY = Math.max(22, y1 - 8);
+        context.fillText(label, x1, textY);
+    });
+
+    const previewTarget =
+        file.name === "camera-capture.jpg" ? cameraPreview : imagePreview;
+
+    previewTarget.src = canvas.toDataURL("image/png");
+    previewTarget.style.display = "block";
+
+    if (previewTarget === imagePreview) {
+        cameraPreview.style.display = "none";
+    } else {
+        imagePreview.style.display = "none";
+    }
+
+    image.close();
+}
+
+
 // SEND IMAGE TO AI BACKEND
 
 async function scanImage(file) {
-
     if (!file) {
-
         alert("Please upload an image or capture a photo first.");
-
         return;
     }
 
     results.style.display = "block";
-
     resultLabel.textContent = "Scanning...";
-
     resultDetails.textContent = "";
-
     resultStatus.textContent =
         "Please wait while FaceTrack AI processes your image.";
 
     scanImageBtn.disabled = true;
-
     scanImageBtn.textContent = "Scanning...";
 
     const formData = new FormData();
-
     formData.append("file", file);
 
     try {
-
         const response = await fetch(API_URL, {
-
             method: "POST",
-
             body: formData
-
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-
             throw new Error(
                 data.detail || "The scan could not be completed."
             );
-
         }
 
-        if (data.total_detections > 0) {
+        const detections = Array.isArray(data.detections)
+            ? data.detections
+            : [];
 
-            const best = data.detections.reduce(function (a, b) {
-
+        if (detections.length > 0) {
+            const best = detections.reduce(function (a, b) {
                 return a.confidence > b.confidence ? a : b;
-
             });
 
-            resultLabel.textContent = best.label;
-
+            resultLabel.textContent = best.label || "Face detected";
             resultDetails.textContent =
                 "Confidence: " +
-                (best.confidence * 100).toFixed(2) +
+                (Number(best.confidence) * 100).toFixed(2) +
                 "%";
 
             resultStatus.textContent =
                 "Detections found: " +
-                data.total_detections +
+                detections.length +
                 ". This is the model's prediction, not proof of identity.";
 
+            await showDetectionsOnPreview(file, detections);
         } else {
-
             resultLabel.textContent = "No face detected";
-
             resultDetails.textContent =
                 "The model did not return a detection for this image.";
-
             resultStatus.textContent =
                 "Try another clear image with good lighting.";
-
         }
-
     } catch (error) {
-
         resultLabel.textContent = "Unable to scan";
-
         resultDetails.textContent = error.message;
-
         resultStatus.textContent =
             "Check that the FaceTrack AI backend is running and try again.";
-
     } finally {
-
         scanImageBtn.disabled = false;
-
         scanImageBtn.textContent = "Scan Image";
-
     }
-
 }
-
 
 // ONE CENTRAL SCAN BUTTON FOR BOTH OPTIONS
 
